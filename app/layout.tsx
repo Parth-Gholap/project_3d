@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${figtree.variable}`}>
-      <body className="bg-obsidian text-parchment font-sans font-light antialiased overflow-x-hidden">
+    <html lang="en" className={`${cormorant.variable} ${figtree.variable} dark`} suppressHydrationWarning>
+      <body className="bg-obsidian light:bg-ivory text-parchment light:text-ink font-sans font-light antialiased overflow-x-hidden transition-colors duration-500">
         {children}
       </body>
     </html>

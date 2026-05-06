@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant light (&:is(.light *));
+
 @theme {
   --color-obsidian: #0a0a0a;
   --color-graphite: #141414;
@@ -9,6 +11,14 @@
   --color-copper-dim: rgba(184, 115, 51, 0.15);
   --color-parchment: #f0ece4;
   --color-parchment-dim: rgba(240, 236, 228, 0.55);
+
+  /* Light theme additions */
+  --color-ivory: #F7F3EE;
+  --color-ivory-deep: #EDE8E0;
+  --color-ivory-surface: #E6E0D6;
+  --color-ink: #1A1410;
+  --color-ink-mid: #5C4A38;
+  --color-ink-muted: #9C8472;
 
   --font-serif: var(--font-serif), serif;
   --font-sans: var(--font-sans), sans-serif;
@@ -29,20 +39,24 @@ html {
   scroll-behavior: auto; 
 }
 
-body {
-  background-color: var(--color-obsidian);
-  color: var(--color-parchment);
-}
+/* Base styles are now handled via Tailwind classes in layout.tsx, but we can set a fallback here if needed */
 
 ::selection {
   background: rgba(var(--copper-rgb), 0.25);
   color: #f0ece4;
 }
+:root.light ::selection {
+  color: #1A1410;
+}
 
-/* Custom scrollbar */
+/* Custom scrollbar - theme-aware */
 ::-webkit-scrollbar { width: 2px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb { background: rgba(var(--copper-rgb), 0.4); }
+
+:root.dark  ::-webkit-scrollbar-track { background: #0a0a0a; }
+:root.light ::-webkit-scrollbar-track { background: #F7F3EE; }
+
+:root.dark  ::-webkit-scrollbar-thumb { background: rgba(184,115,51,0.4); }
+:root.light ::-webkit-scrollbar-thumb { background: rgba(184,115,51,0.5); }
 
 /* Utility: copper underline on hover */
 .copper-hover {

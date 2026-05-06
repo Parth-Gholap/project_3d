@@ -8,7 +8,7 @@ function Divider() {
 
 function Marquee() {
   return (
-    <div className="w-full overflow-hidden bg-graphite2 border-y border-copper/10 py-3">
+    <div className="w-full overflow-hidden bg-graphite2 light:bg-ivory-surface border-y border-copper/10 py-3">
       <div className="whitespace-nowrap flex animate-marquee">
         <span className="font-sans text-[0.65rem] tracking-[0.45em] uppercase text-copper/60 mr-8">
           BRUSHED TITANIUM · OBSIDIAN SERIES · SILENCE ENGINEERED · ANTWERP ATELIER · HAND ASSEMBLED · COPPER VOICE COIL · BRUSHED TITANIUM · OBSIDIAN SERIES · SILENCE ENGINEERED · ANTWERP ATELIER · HAND ASSEMBLED · COPPER VOICE COIL ·
@@ -110,7 +110,7 @@ export default function ContentSections() {
   }, [])
 
   return (
-    <div className="relative bg-obsidian z-20">
+    <div className="relative bg-obsidian light:bg-ivory z-20">
       
       {/* SECTION 1: HERITAGE */}
       <section id="heritage" ref={heritageRef} className={`pt-32 pb-24 px-6 md:px-12 transition-all duration-1000 ease-luxury ${heritageVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
@@ -119,10 +119,10 @@ export default function ContentSections() {
             <p className="font-sans text-copper text-[0.6rem] tracking-[0.45em] uppercase font-light mb-6">
               Founded in pursuit of perfection
             </p>
-            <h2 className="font-serif text-parchment text-4xl md:text-5xl font-light leading-tight mb-8">
+            <h2 className="font-serif text-parchment light:text-ink text-4xl md:text-5xl font-light leading-tight mb-8">
               "Sound is not heard.<br/>It is felt."
             </h2>
-            <div className="font-serif text-parchment/70 text-lg md:text-xl font-light leading-relaxed space-y-6 max-w-xl">
+            <div className="font-serif text-parchment/70 light:text-ink-mid text-lg md:text-xl font-light leading-relaxed space-y-6 max-w-xl">
               <p>
                 Vantablack Audio was founded by a group of acoustic engineers, material scientists, and former concert musicians who shared one frustration: that the pursuit of sonic fidelity had been abandoned in favour of wireless convenience and fashion-brand positioning.
               </p>
@@ -149,13 +149,13 @@ export default function ContentSections() {
       <Marquee />
 
       {/* SECTION 2: CRAFT */}
-      <section id="craft" ref={craftRef} className={`bg-graphite py-32 px-6 md:px-12 transition-all duration-1000 ease-luxury ${craftVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+      <section id="craft" ref={craftRef} className={`bg-graphite light:bg-ivory-deep py-32 px-6 md:px-12 transition-all duration-1000 ease-luxury ${craftVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-24">
             <p className="font-sans text-copper text-[0.6rem] tracking-[0.45em] uppercase font-light mb-6">
               The Craft of Silence
             </p>
-            <h2 className="font-serif text-parchment text-4xl md:text-5xl font-light leading-tight">
+            <h2 className="font-serif text-parchment light:text-ink text-4xl md:text-5xl font-light leading-tight">
               "Materials chosen for<br/>consequence, not convention."
             </h2>
           </div>
@@ -165,14 +165,14 @@ export default function ContentSections() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div>
                 <p className="font-sans text-copper text-[0.6rem] tracking-[0.45em] uppercase font-light mb-4">Grade 5 Titanium</p>
-                <h3 className="font-serif text-parchment text-3xl font-light mb-6">The Shell</h3>
-                <p className="font-serif text-parchment/70 text-lg font-light leading-relaxed max-w-md">
+                <h3 className="font-serif text-parchment light:text-ink text-3xl font-light mb-6">The Shell</h3>
+                <p className="font-serif text-parchment/70 light:text-ink-mid text-lg font-light leading-relaxed max-w-md">
                   The outer earcup is machined from a single billet of Grade 5 aerospace titanium — the same alloy used in surgical implants and jet turbine blades. Brushed in 32 linear passes using diamond-coated tooling, it develops a surface that absorbs light rather than reflecting it. The result is a finish that improves with time, acquiring the patina of its owner.
                 </p>
               </div>
               <div className="flex flex-col items-start md:items-end md:text-right">
                 <div className="font-serif text-7xl md:text-8xl text-copper font-light mb-2">32</div>
-                <div className="font-sans text-parchment/50 text-[0.6rem] tracking-[0.3em] uppercase font-light">linear brushing passes</div>
+                <div className="font-sans text-parchment/50 light:text-ink-muted text-[0.6rem] tracking-[0.3em] uppercase font-light">linear brushing passes</div>
               </div>
             </div>
 
@@ -188,8 +188,8 @@ export default function ContentSections() {
               </div>
               <div className="order-1 md:order-2 md:text-right">
                 <p className="font-sans text-copper text-[0.6rem] tracking-[0.45em] uppercase font-light mb-4 md:ml-auto">Burnt Copper Voice Coil</p>
-                <h3 className="font-serif text-parchment text-3xl font-light mb-6">The Engine</h3>
-                <p className="font-serif text-parchment/70 text-lg font-light leading-relaxed max-w-md md:ml-auto">
+                <h3 className="font-serif text-parchment light:text-ink text-3xl font-light mb-6">The Engine</h3>
+                <p className="font-serif text-parchment/70 light:text-ink-mid text-lg font-light leading-relaxed max-w-md md:ml-auto">
                   The exposed copper voice coil ring is not ornamentation — it is an aperture. The precision-cut circular opening in the earcup reveals the 50mm dynamic driver's voice coil winding directly, celebrating the mechanism of sound rather than concealing it. The copper is treated with a controlled oxidation process that locks its colour permanently at the exact tone you see.
                 </p>
               </div>
@@ -199,14 +199,14 @@ export default function ContentSections() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div>
                 <p className="font-sans text-copper text-[0.6rem] tracking-[0.45em] uppercase font-light mb-4">Alcantara Microsuede</p>
-                <h3 className="font-serif text-parchment text-3xl font-light mb-6">The Touch</h3>
-                <p className="font-serif text-parchment/70 text-lg font-light leading-relaxed max-w-md">
+                <h3 className="font-serif text-parchment light:text-ink text-3xl font-light mb-6">The Touch</h3>
+                <p className="font-serif text-parchment/70 light:text-ink-mid text-lg font-light leading-relaxed max-w-md">
                   The ear cushions are cut from a single piece of Alcantara — the same microsuede used in Ferrari interiors and Lamborghini steering wheels. Beneath it, 28mm of slow-return memory foam calibrated at 22kg/m³ density. The fit is not tight. It is absolute. Noise isolation is achieved through geometry, not electronics.
                 </p>
               </div>
               <div className="flex flex-col items-start md:items-end md:text-right">
                 <div className="font-serif text-7xl md:text-8xl text-copper font-light mb-2">28<span className="text-4xl">mm</span></div>
-                <div className="font-sans text-parchment/50 text-[0.6rem] tracking-[0.3em] uppercase font-light">memory foam depth</div>
+                <div className="font-sans text-parchment/50 light:text-ink-muted text-[0.6rem] tracking-[0.3em] uppercase font-light">memory foam depth</div>
               </div>
             </div>
           </div>
@@ -222,7 +222,7 @@ export default function ContentSections() {
             <p className="font-sans text-copper text-[0.6rem] tracking-[0.45em] uppercase font-light mb-4">
               Technical Specifications
             </p>
-            <h2 className="font-serif text-parchment text-3xl font-light">
+            <h2 className="font-serif text-parchment light:text-ink text-3xl font-light">
               The Obsidian Series
             </h2>
           </div>
@@ -239,11 +239,11 @@ export default function ContentSections() {
               ['CABLE', 'Detachable 1.8m OFC · 3.5mm + 6.35mm adaptors'],
               ['WEIGHT', '298g (without cable)']
             ].map(([label, value], idx) => (
-              <div key={label} className="border-r border-b border-copper/15 p-8 hover:bg-copper/[0.04] transition-colors duration-300">
+              <div key={label} className="border-r border-b border-copper/15 p-8 hover:bg-copper/[0.04] light:hover:bg-copper/[0.06] transition-colors duration-300">
                 <p className="font-sans text-copper text-[0.55rem] tracking-[0.35em] uppercase font-light mb-3">
                   {label}
                 </p>
-                <p className="font-serif text-parchment/80 text-sm font-light leading-relaxed">
+                <p className="font-serif text-parchment/80 light:text-ink-mid text-sm font-light leading-relaxed">
                   {value}
                 </p>
               </div>
@@ -251,15 +251,15 @@ export default function ContentSections() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
-            <div className="bg-graphite2 p-8 border border-copper/10">
+            <div className="bg-graphite2 light:bg-ivory-surface p-8 border border-copper/10">
               <p className="font-sans text-copper text-[0.6rem] tracking-[0.3em] uppercase font-light mb-4">Aperture Design</p>
-              <p className="font-serif text-parchment/70 text-sm font-light leading-relaxed">
+              <p className="font-serif text-parchment/70 light:text-ink-mid text-sm font-light leading-relaxed">
                 A precision-cut circular aperture on the earcup face reveals the internal copper voice coil ring — engineering exposed as jewellery.
               </p>
             </div>
-            <div className="bg-graphite2 p-8 border border-copper/10">
+            <div className="bg-graphite2 light:bg-ivory-surface p-8 border border-copper/10">
               <p className="font-sans text-copper text-[0.6rem] tracking-[0.3em] uppercase font-light mb-4">Acoustic Chamber</p>
-              <p className="font-serif text-parchment/70 text-sm font-light leading-relaxed">
+              <p className="font-serif text-parchment/70 light:text-ink-mid text-sm font-light leading-relaxed">
                 The internal acoustic chamber housing is CNC-milled from magnesium alloy to a wall thickness of 1.2mm — minimising resonant mass while maximising structural rigidity.
               </p>
             </div>
@@ -268,19 +268,19 @@ export default function ContentSections() {
       </section>
 
       {/* SECTION 4: SOUND */}
-      <section id="sound" ref={soundRef} className={`relative py-32 px-6 md:px-12 bg-graphite transition-all duration-1000 ease-luxury ${soundVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+      <section id="sound" ref={soundRef} className={`relative py-32 px-6 md:px-12 bg-graphite light:bg-ivory-deep transition-all duration-1000 ease-luxury ${soundVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <div className="w-16 h-px bg-copper/40 mx-auto mb-12" />
           <p className="font-sans text-copper text-[0.6rem] tracking-[0.45em] uppercase font-light mb-16">
             The Philosophy of Sound
           </p>
-          <blockquote className="font-serif italic text-parchment text-4xl md:text-6xl font-light leading-tight mb-20">
+          <blockquote className="font-serif italic text-parchment light:text-ink text-4xl md:text-6xl font-light leading-tight mb-20">
             "Not built to impress.<br/>Built to disappear —<br/>leaving only music."
           </blockquote>
           
-          <div className="font-serif text-parchment/70 text-lg md:text-xl font-light leading-relaxed space-y-8 text-left max-w-2xl mx-auto relative">
-            <span className="absolute -left-12 top-0 font-serif text-6xl text-copper/20 leading-none">T</span>
-            <p className="pl-2">
+          <div className="font-serif text-parchment/70 light:text-ink-mid text-lg md:text-xl font-light leading-relaxed space-y-8 text-left max-w-2xl mx-auto relative">
+            <span className="absolute -left-4 md:-left-12 top-0 font-serif text-6xl text-copper/20 leading-none">T</span>
+            <p className="pl-8 md:pl-2">
               he Obsidian Series does not colour sound. Most high-end audio equipment imposes a signature — a warmth, a brightness, a crispness that becomes part of the product's identity. We consider this a flaw.
             </p>
             <p>
@@ -312,47 +312,54 @@ export default function ContentSections() {
               { num: 12, desc: 'Headband materials tested and rejected before Grade 5 Titanium' },
               { num: 3400, suffix: 'h', desc: 'Studio master recordings used to calibrate driver frequency response' },
               { num: 1, desc: 'Pair produced per 72 hours of manufacturing time' }
-            ].map((stat, idx) => (
-              <div key={idx} className="p-8 border-r border-copper/15 last:border-r-0 text-center flex flex-col items-center justify-center">
-                <div className="font-serif text-5xl md:text-7xl text-copper font-light mb-6">
-                  <NumberCounter target={stat.num} suffix={stat.suffix} visible={processVisible} />
+            ].map((stat, idx) => {
+              const borderClasses = 
+                idx === 0 ? 'border-b border-r md:border-b-0' :
+                idx === 1 ? 'border-b md:border-b-0 md:border-r' :
+                idx === 2 ? 'border-r' : '';
+              
+              return (
+                <div key={idx} className={`p-6 md:p-8 border-copper/15 ${borderClasses} text-center flex flex-col items-center justify-center`}>
+                  <div className="font-serif text-5xl md:text-7xl text-copper font-light mb-6">
+                    <NumberCounter target={stat.num} suffix={stat.suffix} visible={processVisible} />
+                  </div>
+                  <p className="font-serif text-parchment/60 light:text-ink-mid text-sm font-light leading-relaxed max-w-[180px]">
+                    {stat.desc}
+                  </p>
                 </div>
-                <p className="font-serif text-parchment/60 text-sm font-light leading-relaxed max-w-[180px]">
-                  {stat.desc}
-                </p>
-              </div>
-            ))}
+              )
+            })}
           </div>
 
-          <div className="max-w-2xl mx-auto mt-20 text-center font-serif text-parchment/70 text-lg font-light leading-relaxed">
+          <div className="max-w-2xl mx-auto mt-20 text-center font-serif text-parchment/70 light:text-ink-mid text-lg font-light leading-relaxed">
             The Obsidian Series is not mass-produced. Each unit is assembled by a single technician in our Antwerp atelier, measured against our acoustic reference standard, and individually serialised. Current lead time is 6–8 weeks from order confirmation.
           </div>
         </div>
       </section>
 
       {/* SECTION 6: FINAL CTA & FOOTER */}
-      <section id="atelier" ref={ctaRef} className={`bg-graphite pt-32 transition-all duration-1000 ease-luxury ${ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+      <section id="atelier" ref={ctaRef} className={`bg-graphite light:bg-ivory-deep pt-32 transition-all duration-1000 ease-luxury ${ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
         <div className="max-w-4xl mx-auto text-center px-6 mb-32">
           <p className="font-sans text-copper text-[0.6rem] tracking-[0.45em] uppercase font-light mb-8">
             The Obsidian Series
           </p>
-          <h2 className="font-serif text-parchment text-6xl md:text-8xl font-light leading-tight mb-6">
+          <h2 className="font-serif text-parchment light:text-ink text-6xl md:text-8xl font-light leading-tight mb-6">
             Silence,<br/>Engineered.
           </h2>
-          <p className="font-sans text-parchment/60 text-[0.7rem] tracking-[0.2em] uppercase font-light mb-16">
+          <p className="font-sans text-parchment/60 light:text-ink-mid text-[0.7rem] tracking-[0.2em] uppercase font-light mb-16">
             Limited production. Individually serialised. Six to eight weeks.
           </p>
           
           <div className="flex flex-col md:flex-row justify-center items-center gap-6 mb-20">
-            <button className="w-full md:w-auto border border-copper text-copper font-sans text-[0.65rem] tracking-[0.4em] uppercase font-light px-10 py-5 backdrop-blur-md bg-copper/[0.03] hover:bg-copper hover:text-obsidian transition-colors duration-500 ease-luxury">
+            <button className="w-full md:w-auto border border-copper text-copper font-sans text-[0.65rem] tracking-[0.4em] uppercase font-light px-10 py-5 backdrop-blur-md bg-copper/[0.03] light:bg-copper/[0.05] hover:bg-copper hover:text-obsidian transition-colors duration-500 ease-luxury">
               Reserve Yours
             </button>
-            <button className="w-full md:w-auto border border-parchment/20 text-parchment/40 font-sans text-[0.65rem] tracking-[0.4em] uppercase font-light px-10 py-5 hover:text-parchment/80 hover:border-parchment/40 transition-colors duration-500 ease-luxury">
+            <button className="w-full md:w-auto border border-parchment/20 text-parchment/40 light:text-ink-muted font-sans text-[0.65rem] tracking-[0.4em] uppercase font-light px-10 py-5 hover:text-parchment/80 light:text-ink-mid hover:border-parchment/40 transition-colors duration-500 ease-luxury">
               Download Specs
             </button>
           </div>
 
-          <div className="font-serif text-parchment/30 text-xs font-light leading-relaxed">
+          <div className="font-serif text-parchment/30 light:text-ink-muted text-xs font-light leading-relaxed">
             Vantablack Audio · Antwerp Atelier · Est. 2018<br/>
             All units hand-assembled and individually acoustically verified.<br/>
             Pricing from ₹1,20,000. Includes 3.5mm and 6.35mm cables, leather travel case, and certificate of authenticity.
@@ -362,20 +369,20 @@ export default function ContentSections() {
         {/* Footer */}
         <footer className="border-t border-copper/10 py-12 px-6 md:px-12">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 mb-8">
-            <div className="font-serif text-parchment/80 tracking-luxury uppercase text-sm font-light">
+            <div className="font-serif text-parchment/80 light:text-ink-mid tracking-luxury uppercase text-sm font-light">
               Vantablack Audio
             </div>
-            <div className="flex gap-6 font-sans text-parchment/50 text-[0.6rem] tracking-widest uppercase font-light">
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6 font-sans text-parchment/50 light:text-ink-muted text-[0.6rem] tracking-widest uppercase font-light">
               <a href="#obsidian" className="hover:text-copper transition-colors duration-300">Obsidian</a>
               <a href="#craft" className="hover:text-copper transition-colors duration-300">Craft</a>
               <a href="#sound" className="hover:text-copper transition-colors duration-300">Sound</a>
               <a href="#atelier" className="hover:text-copper transition-colors duration-300">Atelier</a>
             </div>
-            <div className="font-sans text-parchment/30 text-[0.55rem] tracking-widest uppercase font-light">
+            <div className="font-sans text-parchment/30 light:text-ink-muted text-[0.55rem] tracking-widest uppercase font-light">
               © 2025 Vantablack Audio. All rights reserved.
             </div>
           </div>
-          <div className="text-center font-sans text-parchment/20 text-[0.5rem] tracking-[0.3em] uppercase font-light">
+          <div className="text-center font-sans text-parchment/20 light:text-ink-muted text-[0.5rem] tracking-[0.3em] uppercase font-light">
             Made in Antwerp · Materials sourced from verified sustainable suppliers
           </div>
         </footer>

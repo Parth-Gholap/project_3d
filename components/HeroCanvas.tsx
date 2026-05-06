@@ -1,8 +1,8 @@
 'use client'
-import { useRef, useEffect, useLayoutEffect, useState, useCallback } from 'react'
+import { useRef, useEffect, useState, useCallback } from 'react'
 import LoadingScreen from './LoadingScreen'
 import ScrollOverlay from './ScrollOverlay'
-import { useScrollProgress } from '../hooks/useScrollProgress'
+import { useFrameAnimation } from '../hooks/useFrameAnimation'
 
 const FRAME_COUNT  = 202
 const FRAME_PREFIX = '/frames/frame-'
@@ -16,12 +16,28 @@ export default function HeroCanvas() {
   const canvasRef      = useRef<HTMLCanvasElement>(null)
   const [frames, setFrames] = useState<HTMLImageElement[]>([])
   const lastDrawnRef   = useRef<number>(-1)
-  const heroScrollRef  = useRef<HTMLDivElement>(null)
 
   const [loaded, setLoaded]   = useState(false)
   const [started, setStarted] = useState(false)
 
-  const progress = useScrollProgress(heroScrollRef)
+  // Playback controls state
+  const [paused, setPaused] = useState(false)
+  const [showControls, setShowControls] = useState(false)
+  const controlsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const { frameIndex, phase } = useFrameAnimation({
+    frameCount: FRAME_COUNT,
+    loaded: started, // start animation only after loader is fully gone
+    paused,
+  })
+
+  // Calculate animProgress for ScrollOverlay
+  const animProgress: number = (() => {
+    if (phase === 'forward')        return frameIndex / (FRAME_COUNT - 1)
+    if (phase === 'hold-assembled') return 1
+    if (phase === 'reverse')        return 1 - (frameIndex / (FRAME_COUNT - 1))
+    return 0  // pause-exploded
+  })()
 
   // ── Draw a single frame
   const drawFrame = useCallback((idx: number) => {
@@ -46,8 +62,9 @@ export default function HeroCanvas() {
       canvas.style.height = `${H}px`
     }
 
-    // Clear with obsidian background
-    ctx.fillStyle = '#0a0a0a'
+    // Theme-aware canvas fill
+    const isDark = document.documentElement.classList.contains('dark')
+    ctx.fillStyle = isDark ? '#0a0a0a' : '#F7F3EE'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
     if (!img.complete || img.naturalWidth === 0) return
@@ -62,21 +79,18 @@ export default function HeroCanvas() {
     ctx.drawImage(img, dx, dy, sw, sh)
   }, [frames])
 
-  // ── Scroll-driven frame rendering
+  // Draw on every frameIndex change
   useEffect(() => {
-    if (!loaded) return
-    // Force play forward: progress 0 (top) -> frame 0, progress 1 (bottom) -> frame 201
-    const frameIdx = Math.floor(progress * (FRAME_COUNT - 1))
-    if (frameIdx !== lastDrawnRef.current) {
-      drawFrame(frameIdx)
-      lastDrawnRef.current = frameIdx
+    if (!started) return
+    if (frameIndex !== lastDrawnRef.current) {
+      drawFrame(frameIndex)
+      lastDrawnRef.current = frameIndex
     }
-  }, [progress, loaded, drawFrame])
+  }, [frameIndex, started, drawFrame])
 
   // ── Preload all frames
   useEffect(() => {
     const imgs: HTMLImageElement[] = []
-    let loadedCount = 0
     
     for (let i = 1; i <= FRAME_COUNT; i++) {
       const img = new Image()
@@ -106,19 +120,56 @@ export default function HeroCanvas() {
         />
       )}
 
-      {/* 500vh scroll container */}
-      <div ref={heroScrollRef} style={{ height: '500vh' }} className="relative z-0">
+      {/* Hero container */}
+      <div className="relative w-screen h-screen">
         {/* Sticky canvas wrapper */}
         <div className="sticky top-0 w-screen h-screen overflow-hidden">
           <canvas 
             ref={canvasRef} 
-            className="absolute inset-0 z-0 bg-obsidian"
+            className="absolute inset-0 z-0 bg-obsidian light:bg-ivory transition-colors duration-500"
           />
 
           {/* Overlays rendered on top */}
           {started && (
-            <ScrollOverlay progress={progress} />
+            <ScrollOverlay progress={animProgress} />
           )}
+
+          {/* Hover-reveal playback controls */}
+          <div
+            className="absolute inset-0 z-20 flex items-end justify-center pb-10 pointer-events-none"
+            onMouseEnter={() => {
+              setShowControls(true)
+              if (controlsTimerRef.current) clearTimeout(controlsTimerRef.current)
+            }}
+            onMouseLeave={() => {
+              controlsTimerRef.current = setTimeout(() => setShowControls(false), 2000)
+            }}
+            style={{ pointerEvents: 'all' }}
+          >
+            <div
+              className="flex items-center gap-4 transition-all duration-500 ease-in-out pointer-events-auto"
+              style={{ opacity: showControls ? 1 : 0, transform: showControls ? 'translateY(0)' : 'translateY(8px)' }}
+            >
+              {/* Pause / Play */}
+              <button
+                onClick={() => setPaused(p => !p)}
+                className="font-sans text-[0.55rem] tracking-[0.4em] uppercase
+                           border border-copper text-parchment light:text-ink light:bg-white/30
+                           px-5 py-2.5 backdrop-blur-md bg-black/30
+                           hover:bg-copper/20 light:hover:bg-copper/10 transition-all duration-300"
+              >
+                {paused ? 'Play' : 'Pause'}
+              </button>
+
+              {/* Phase indicator */}
+              <span className="font-sans text-[0.5rem] tracking-[0.35em] uppercase text-parchment/30 light:text-ink-muted">
+                {phase === 'forward'         && 'Assembling'}
+                {phase === 'hold-assembled'  && 'Assembled'}
+                {phase === 'reverse'         && 'Deconstructing'}
+                {phase === 'pause-exploded'  && 'Deconstructed'}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </>
