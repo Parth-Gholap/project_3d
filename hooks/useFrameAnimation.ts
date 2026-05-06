@@ -10,8 +10,8 @@ interface Options {
   entranceDelay?: number
 }
 
-function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+function easeInOutSine(t: number): number {
+  return -(Math.cos(Math.PI * t) - 1) / 2
 }
 
 const ANIMATION_DURATION = 8000
@@ -70,7 +70,7 @@ export function useFrameAnimation({
         switch (phaseRef.current) {
           case 'forward': {
             const t = Math.min(1, Math.max(0, elapsed / ANIMATION_DURATION))
-            setFrameIndex(computeIndex(easeInOutCubic(t)))
+            setFrameIndex(computeIndex(easeInOutSine(t)))
             if (t >= 1) {
               phaseRef.current     = 'hold-assembled'
               phaseStartRef.current = now
@@ -89,7 +89,7 @@ export function useFrameAnimation({
           }
           case 'reverse': {
             const t = Math.min(1, Math.max(0, elapsed / REVERSE_DURATION))
-            setFrameIndex(computeIndex(1 - easeInOutCubic(t)))
+            setFrameIndex(computeIndex(1 - easeInOutSine(t)))
             if (t >= 1) {
               phaseRef.current      = 'pause-exploded'
               phaseStartRef.current = now
