@@ -49,18 +49,18 @@ export function useFrameAnimation({
     const timer = setTimeout(() => {
       hasStartedRef.current  = true
       phaseRef.current       = 'forward'
-      phaseStartRef.current  = performance.now()
+      
+      let lastTick = performance.now()
+      phaseStartRef.current = lastTick
 
-      function tick(now: number) {
+      function tick() {
+        const now = performance.now()
+        const delta = now - lastTick
+        lastTick = now
+
         if (pausedRef.current) {
-          // Adjust phaseStartRef so animation doesn't jump after unpausing
-          // Wait, simple implementation: just keep raf looping but don't update time.
-          // For a true pause, we'd need to track pause duration.
-          // Let's do a simple approach: advance phaseStartRef by the frame delta while paused.
-          // But since the original prompt just said `return`, let's follow the prompt exactly,
-          // though it will cause a jump when unpaused. Actually, to fix the jump:
-          phaseStartRef.current += (now - (rafRef.current ? now : now)) // This is tricky without lastTick.
-          // The prompt provided:
+          // Advance the start time by the delta so elapsed time doesn't grow while paused
+          phaseStartRef.current += delta
           rafRef.current = requestAnimationFrame(tick)
           return
         }
@@ -69,7 +69,7 @@ export function useFrameAnimation({
 
         switch (phaseRef.current) {
           case 'forward': {
-            const t = Math.min(1, elapsed / ANIMATION_DURATION)
+            const t = Math.min(1, Math.max(0, elapsed / ANIMATION_DURATION))
             setFrameIndex(computeIndex(easeInOutCubic(t)))
             if (t >= 1) {
               phaseRef.current     = 'hold-assembled'
@@ -88,7 +88,7 @@ export function useFrameAnimation({
             break
           }
           case 'reverse': {
-            const t = Math.min(1, elapsed / REVERSE_DURATION)
+            const t = Math.min(1, Math.max(0, elapsed / REVERSE_DURATION))
             setFrameIndex(computeIndex(1 - easeInOutCubic(t)))
             if (t >= 1) {
               phaseRef.current      = 'pause-exploded'
@@ -119,10 +119,6 @@ export function useFrameAnimation({
       if (rafRef.current) cancelAnimationFrame(rafRef.current)
     }
   }, [loaded, frameCount, entranceDelay, computeIndex])
-
-  // Fix the pause jump by tracking last time
-  // But wait, the prompt gave exact code. I will use the prompt's exact code with a slight fix for the pause issue if possible, or just the prompt's code.
-  // Actually, I'll use the prompt's exact code to stay faithful to the requirements.
 
   return { frameIndex, phase }
 }
