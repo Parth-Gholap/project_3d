@@ -14,10 +14,10 @@ function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 }
 
-const ANIMATION_DURATION = 6000
-const REVERSE_DURATION   = 3000
-const HOLD_ASSEMBLED_MS  = 3000
-const PAUSE_EXPLODED_MS  = 5000
+const ANIMATION_DURATION = 8000
+const REVERSE_DURATION   = 5000
+const HOLD_ASSEMBLED_MS  = 1500
+const PAUSE_EXPLODED_MS  = 2000
 
 export function useFrameAnimation({
   frameCount,
