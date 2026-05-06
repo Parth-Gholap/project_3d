@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0a0a0a;
+  --color-graphite: #141414;
+  --color-graphite2: #1e1e1e;
+  --color-copper: #b87333;
+  --color-copper-light: #d4956a;
+  --color-copper-dim: rgba(184, 115, 51, 0.15);
+  --color-parchment: #f0ece4;
+  --color-parchment-dim: rgba(240, 236, 228, 0.55);
+
+  --font-serif: var(--font-serif), serif;
+  --font-sans: var(--font-sans), sans-serif;
+
+  --letter-spacing-luxury: 0.45em;
+  --letter-spacing-wide: 0.25em;
+  --letter-spacing-tight: 0.08em;
+
+  --transition-timing-function-luxury: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+:root {
+  --copper-rgb: 184, 115, 51;
+  --parchment-rgb: 240, 236, 228;
+}
+
+html { 
+  scroll-behavior: auto; 
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-parchment);
+}
+
+::selection {
+  background: rgba(var(--copper-rgb), 0.25);
+  color: #f0ece4;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: rgba(var(--copper-rgb), 0.4); }
+
+/* Utility: copper underline on hover */
+.copper-hover {
+  position: relative;
+}
+.copper-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #b87333;
+  transition: width 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.copper-hover:hover::after { width: 100%; }
+
+/* Custom cursor styling */
+body { cursor: crosshair; }
+a, button, .cursor-pointer { cursor: none !important; }
